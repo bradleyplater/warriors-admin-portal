@@ -1,5 +1,8 @@
-## ADDED Requirements
+# player-photos Specification
 
+## Purpose
+TBD - created by archiving change add-player-photos. Update Purpose after archive.
+## Requirements
 ### Requirement: Upload a player photo from the player forms
 The player create form (`/players/new`) and edit form (`/players/[id]/edit`) SHALL each include an optional photo file input. Submitting a form with a valid file SHALL process the photo, store it in S3 under `players/<playerId>/photo-<epochMillis>.webp`, and set the player's `photo.key` to that key. Submitting with the file input left empty SHALL leave the player's photo unchanged. A failed photo upload on the create form SHALL NOT leave a player document behind.
 
@@ -87,17 +90,3 @@ The portal SHALL serve a player's current photo at `/players/[id]/photo`, read f
 - **WHEN** a player has no photo and the site is published
 - **THEN** that player's `players.json` entry has no `photo` field
 
-### Requirement: Import the website's bundled player photos
-A one-off script SHALL import the photos bundled in the website repo (`public/images/players/<playerId>.jpg`). It SHALL run as a dry run by default, listing for each file the matching player, whether that player already has a photo, and the processed dimensions, and writing nothing. With an explicit apply flag it SHALL process and upload each file through the same pipeline and set the player's `photo`. Files whose name matches no player SHALL be reported and skipped, and players that already have a photo SHALL be skipped, so re-running is safe.
-
-#### Scenario: Dry run writes nothing
-- **WHEN** the script is run without the apply flag
-- **THEN** it prints one line per file with its player and planned result, and no S3 object or player document changes
-
-#### Scenario: Apply imports photos
-- **WHEN** the script is run with the apply flag and a file `PLR026982.jpg` matches a player without a photo
-- **THEN** that player gets a `photo.key` under `players/PLR026982/` and the processed object exists in S3
-
-#### Scenario: Unknown and already-imported files are skipped
-- **WHEN** a file's name matches no player, or its player already has a photo
-- **THEN** the script reports it as skipped and changes nothing for it

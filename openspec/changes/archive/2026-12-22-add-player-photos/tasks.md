@@ -46,8 +46,8 @@
 ## 9. Infra
 
 - [x] 9.1 Add a `DeletePlayerPhotos` statement (`s3:DeleteObject` on `${bucket}/players/*`) to `infra/terraform/iam.tf`, commented like the others.
-- [ ] 9.2 Run `terraform plan` for the user to review; the user runs the apply against prod.
-- [ ] 9.3 Once applied, delete the 6 stray test objects an e2e run accidentally uploaded to prod on 2026-12-18 (via a reused, prod-connected dev server; its 14 players and 7 opponents were already deleted after backup `backups/2026-12-18T17-39-43-907Z`): `players/PLR129539/photo-1797613501415.webp`, `players/PLR129539/photo-1797613505495.webp`, `players/PLR244855/photo-1797613414599.webp`, `players/PLR244855/photo-1797613422153.webp`, `players/PLR654777/photo-1797613451135.webp`, `players/PLR654777/photo-1797613454511.webp`.
+- [x] 9.2 Run `terraform plan` for the user to review; the user runs the apply against prod.
+- [x] 9.3 Once applied, delete the 6 stray test objects an e2e run accidentally uploaded to prod on 2026-12-18 (via a reused, prod-connected dev server; its 14 players and 7 opponents were already deleted after backup `backups/2026-12-18T17-39-43-907Z`): `players/PLR129539/photo-1797613501415.webp`, `players/PLR129539/photo-1797613505495.webp`, `players/PLR244855/photo-1797613414599.webp`, `players/PLR244855/photo-1797613422153.webp`, `players/PLR654777/photo-1797613451135.webp`, `players/PLR654777/photo-1797613454511.webp`.
 
 ## 10. Docs
 
@@ -65,8 +65,8 @@
 
 ## 12. Rollout (manual, with the user)
 
-- [ ] 12.1 Merge the portal PR and apply IAM (9.2).
-- [ ] 12.2 Run `players:import-photos:prod` as a dry run against the website's `public/images/players/`; the user reviews the output.
-- [ ] 12.3 Back up, run with `--apply`, and spot-check a few player previews in the portal.
-- [ ] 12.4 Publish; check `players.json` on the CDN has `photo` keys and the WebP URLs load. Then merge the website PR and check player pages on desktop and a phone, comparing crops with the old photos.
-- [ ] 12.5 Delete the import CLI and its npm scripts, and record the run in `docs/03-data-model.md` and the vault.
+- [x] 12.1 Merge the portal PR and apply IAM (9.2).
+- [x] 12.2 Run `players:import-photos:prod` as a dry run against the website's `public/images/players/`; the user reviews the output.
+- [x] 12.3 Back up, run with `--apply`, and spot-check a few player previews in the portal.
+- [x] 12.4 Publish; check `players.json` on the CDN has `photo` keys and the WebP URLs load. Then merge the website PR and check player pages on desktop and a phone, comparing crops with the old photos.
+- [x] 12.5 Delete the import CLI and its npm scripts, and record the run in `docs/03-data-model.md` and the vault. The import requirement was dropped from the spec at the same time, since the script no longer exists.
