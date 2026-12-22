@@ -69,20 +69,28 @@ export async function getPlayersLatestUpdatedAt(): Promise<Date | null> {
   return doc?.updatedAt ?? null;
 }
 
+export interface UpdatePlayerOptions {
+  // Removes the player's photo (add-player-photos). The caller deletes the
+  // S3 object once this has succeeded.
+  unsetPhoto?: boolean;
+}
+
 export async function updatePlayer(
   id: string,
   input: Partial<PlayerCreateInput>,
+  options: UpdatePlayerOptions = {},
 ): Promise<Player> {
   const col = await collection();
   // false unsets the flag rather than storing it, as on create.
   const { excludeFromStatAwards, ...fields } = input;
-  const update =
-    excludeFromStatAwards === false
-      ? {
-          $set: { ...fields, ...stampUpdate() },
-          $unset: { excludeFromStatAwards: "" as const },
-        }
-      : { $set: { ...input, ...stampUpdate() } };
+  const unset: Record<string, ""> = {};
+  if (excludeFromStatAwards === false) unset.excludeFromStatAwards = "";
+  if (options.unsetPhoto) unset.photo = "";
+  const set = excludeFromStatAwards === false ? fields : input;
+  const update = {
+    $set: { ...set, ...stampUpdate() },
+    ...(Object.keys(unset).length > 0 && { $unset: unset }),
+  };
   let result;
   try {
     result = await col.findOneAndUpdate({ _id: id }, update, {

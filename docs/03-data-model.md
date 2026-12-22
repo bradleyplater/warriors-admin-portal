@@ -30,7 +30,7 @@ The **active season** is the one flagged `active: true`, or, when none is flagge
   positions: Position[],     // ≥1 of "Forward" | "Defence" | "Goaltender"
   active: boolean,
   nickname?: string,         // single value (D10)
-  imagePath?: string,        // bare S3 object key/filename for the player's image
+  photo?: { key: string },   // add-player-photos: processed WebP, key "players/<_id>/photo-<epochMillis>.webp"
   teamId: string,            // "TM551420"
   createdAt: Date, updatedAt: Date
 }
@@ -44,7 +44,9 @@ Changes from the old shape (applied by the migration):
 | `teams: [{ teamId, number }]` | `teamId` + top-level `number` | D9 — one team exists; the array indirection only created a second place for numbers to live |
 | `stats: [...]` per season | **removed** | D6 — computed from games (see Derived stats) |
 | — | `active` | D8 — PRD requirement, backfilled by manual review |
-| — | `imagePath` | PRD extra feature |
+| — | `photo` | PRD extra feature. Was `imagePath` (free text, never uploaded or published) until add-player-photos replaced it; prod had no `imagePath` values when checked on 2026-12-18 |
+
+**Player photo (add-player-photos).** Uploaded from the player create/edit form and processed with `sharp` before storing: EXIF rotation applied, all metadata (GPS included) stripped, sRGB, scaled down to fit 1200×1200 without cropping or enlarging, WebP q90. The key sits under the player's own `players/<_id>/` prefix (the schema checks this), and every upload gets a fresh key, so the CDN never serves a stale photo; the old object is deleted only after the player points at the new one. `players.json` publishes the key as `photo`, omitted when there is none. The website crops it to its 4:5 slot.
 
 ### Team — slimmed to identity only
 

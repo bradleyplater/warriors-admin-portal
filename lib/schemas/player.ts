@@ -18,6 +18,20 @@ export const ShirtNumberSchema = IntegerSchema.min(
   "Number must be between 1 and 99",
 ).max(99, "Number must be between 1 and 99");
 
+// Bare S3 object key, not a URL — keeps stored documents portable across
+// environments with different S3 hosts/buckets (local emulator vs prod).
+// The field only checks the general shape; PlayerSchema also checks that
+// the key sits under the player's own prefix (a key under another player's
+// prefix would publish their photo).
+const PLAYER_PHOTO_KEY = /^players\/([^/]+)\/[A-Za-z0-9-]+\.webp$/;
+
+export const PlayerPhotoSchema = z.object({
+  key: z
+    .string()
+    .regex(PLAYER_PHOTO_KEY, "Photo key must be a .webp file under players/<playerId>/"),
+});
+export type PlayerPhoto = z.infer<typeof PlayerPhotoSchema>;
+
 const PlayerShape = z.object({
   _id: z.string(), // "PLR######"
   firstName: z.string().min(1),
@@ -34,10 +48,9 @@ const PlayerShape = z.object({
     .min(1, "At least one position is required"),
   active: z.boolean(),
   nickname: z.string().min(1).optional(),
-  // Bare S3 object key/filename (e.g. "plr100010.jpg"), not a full URL —
-  // keeps stored documents portable across environments with different
-  // S3 hosts/buckets (local MinIO vs prod).
-  imagePath: z.string().min(1).optional(),
+  // Uploaded and processed by the portal (add-player-photos). Replaced the
+  // old free-text imagePath, which nothing uploaded to or published.
+  photo: PlayerPhotoSchema.optional(),
   // Leaves the player out of the most goals/assists/points awards (the
   // coach). Their stats still count everywhere else. Missing means
   // eligible; cleared flags are unset rather than stored as false.
@@ -63,7 +76,23 @@ function requireNumberWhenActive<
   });
 }
 
-export const PlayerSchema = requireNumberWhenActive(PlayerShape);
+function requireOwnPhotoKey(
+  player: { _id: string; photo?: PlayerPhoto },
+  ctx: z.RefinementCtx,
+) {
+  if (!player.photo) return;
+  const owner = PLAYER_PHOTO_KEY.exec(player.photo.key)?.[1];
+  if (owner !== undefined && owner !== player._id) {
+    ctx.addIssue({
+      code: "custom",
+      message: `Photo key must be under players/${player._id}/`,
+      path: ["photo", "key"],
+    });
+  }
+}
+
+export const PlayerSchema =
+  requireNumberWhenActive(PlayerShape).superRefine(requireOwnPhotoKey);
 export type Player = z.infer<typeof PlayerShape>;
 
 const PlayerCreateInputShape = PlayerShape.omit({

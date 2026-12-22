@@ -43,7 +43,7 @@ export interface Player {
   positions: Position[];
   active: boolean;
   nickname?: string;
-  imagePath?: string;
+  photo?: { key: string };
   teamId: string;
   createdAt: Date;
   updatedAt: Date;

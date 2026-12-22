@@ -28,6 +28,9 @@ const PlayerArtifactSchema = z.object({
   // predates any such player.
   number: z.number().int().optional(),
   position: z.string(),
+  // S3 key the website resolves against the CDN, like logoImage. Omitted
+  // when the player has no photo.
+  photo: z.string().optional(),
   stats: z.array(PlayerSeasonStatsArtifactSchema),
 });
 

@@ -51,21 +51,43 @@ describe("PlayerSchema", () => {
     expect(result.success).toBe(false);
   });
 
-  it("accepts optional nickname and imagePath", () => {
+  it("accepts optional nickname and photo", () => {
     const result = PlayerSchema.safeParse({
       ...validPlayer,
       nickname: "Smitty",
-      imagePath: "smitty.jpg",
+      photo: { key: "players/PLR502819/photo-1761500000000.webp" },
     });
     expect(result.success).toBe(true);
   });
 
-  it("rejects an empty imagePath", () => {
+  it("rejects a photo key under another player's prefix", () => {
     const result = PlayerSchema.safeParse({
       ...validPlayer,
-      imagePath: "",
+      photo: { key: "players/PLR000002/photo-1.webp" },
     });
     expect(result.success).toBe(false);
+    if (!result.success) {
+      expect(result.error.issues[0].path).toEqual(["photo", "key"]);
+    }
+  });
+
+  it("rejects a non-WebP photo key", () => {
+    const result = PlayerSchema.safeParse({
+      ...validPlayer,
+      photo: { key: "players/PLR502819/photo-1.jpg" },
+    });
+    expect(result.success).toBe(false);
+    if (!result.success) {
+      expect(result.error.issues[0].path).toEqual(["photo", "key"]);
+    }
+  });
+
+  it("strips a legacy imagePath field", () => {
+    const result = PlayerSchema.safeParse({ ...validPlayer, imagePath: "plr100010.jpg" });
+    expect(result.success).toBe(true);
+    if (result.success) {
+      expect("imagePath" in result.data).toBe(false);
+    }
   });
 
   it("does not check number uniqueness across documents", () => {
