@@ -46,7 +46,7 @@ Changes from the old shape (applied by the migration):
 | — | `active` | D8 — PRD requirement, backfilled by manual review |
 | — | `photo` | PRD extra feature. Was `imagePath` (free text, never uploaded or published) until add-player-photos replaced it; prod had no `imagePath` values when checked on 2026-12-18 |
 
-**Player photo (add-player-photos).** Uploaded from the player create/edit form and processed with `sharp` before storing: EXIF rotation applied, all metadata (GPS included) stripped, sRGB, scaled down to fit 1200×1200 without cropping or enlarging, WebP q90. The key sits under the player's own `players/<_id>/` prefix (the schema checks this), and every upload gets a fresh key, so the CDN never serves a stale photo; the old object is deleted only after the player points at the new one. `players.json` publishes the key as `photo`, omitted when there is none. The website crops it to its 4:5 slot.
+**Player photo (add-player-photos).** Uploaded from the player create/edit form and processed with `sharp` before storing: EXIF rotation applied, all metadata (GPS included) stripped, sRGB, scaled down to fit 1200×1200 without cropping or enlarging, WebP q90. The key sits under the player's own `players/<_id>/` prefix (the schema checks this), and every upload gets a fresh key, so the CDN never serves a stale photo; the old object is deleted only after the player points at the new one. `players.json` publishes the key as `photo`, omitted when there is none. The website crops it to its 4:5 slot. The website's 34 bundled photos were imported to prod on 2026-12-22 with a one-off script, since deleted (backup `backups/2026-12-22T11-31-02-511Z`).
 
 ### Team — slimmed to identity only
 
