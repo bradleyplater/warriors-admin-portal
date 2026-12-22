@@ -61,7 +61,7 @@
 - [x] 11.2 In `app/routes/player.tsx`, remove the `import.meta.glob` lookup and `PLAYER_IMAGE_IDS`; render `assetUrl(player.photo)` when present, otherwise the silhouette.
 - [x] 11.3 Delete `public/images/players/`.
 - [x] 11.4 Tests: a player with `photo` renders an `<img>` with the CDN URL; a player without shows the silhouette.
-- [ ] 11.5 Open the website PR linking the portal PR, marked not to merge until rollout step 12.4.
+- [x] 11.5 Open the website PR linking the portal PR, marked not to merge until rollout step 12.4.
 
 ## 12. Rollout (manual, with the user)
 
