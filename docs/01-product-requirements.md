@@ -35,7 +35,7 @@ Create and edit players with:
 | Active | Required boolean; backfilled by manual review during migration |
 | Positions | One or more of **Forward, Defence, Goaltender** |
 | Nickname | Optional, single free-text value |
-| Image URL | Optional link to the player's image in the S3 bucket |
+| Photo | Optional photo uploaded in the portal, resized and stored in the S3 bucket, and shown on the website's player page |
 
 Season stats (games played, goals, assists, penalty minutes, player-of-the-game and warrior-of-the-game counts) are **displayed** in the player area but are **read-only** — they are computed from game records and cannot be edited here.
 

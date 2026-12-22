@@ -113,7 +113,9 @@ export const players: Player[] = [
     number: 27,
     positions: ["Defence"],
     active: true,
-    imagePath: "plr100010.jpg",
+    // No object behind this key locally; the preview route 404s, as for
+    // seeded opponent logos.
+    photo: { key: "players/PLR100010/photo-1761500000000.webp" },
     teamId: TEAM_ID,
     createdAt: now,
     updatedAt: now,

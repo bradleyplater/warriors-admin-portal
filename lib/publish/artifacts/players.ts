@@ -23,6 +23,10 @@ export interface PlayerArtifact {
   // convention as nickname below.
   number?: number;
   position: string;
+  // The photo's S3 key, resolved by the website against the CDN (like
+  // logoImage). Omitted when the player has none, so players without a
+  // photo publish byte-identically.
+  photo?: string;
   stats: PlayerSeasonStatsArtifact[];
 }
 
@@ -68,6 +72,7 @@ export function generatePlayersArtifact(
       };
       if (player.nickname !== undefined) artifact.nickname = player.nickname;
       if (player.number !== undefined) artifact.number = player.number;
+      if (player.photo !== undefined) artifact.photo = player.photo.key;
       return artifact;
     });
 }

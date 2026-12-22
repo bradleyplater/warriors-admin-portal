@@ -58,6 +58,15 @@ resource "aws_iam_user_policy" "app_bucket_access" {
         Resource = ["${aws_s3_bucket.app.arn}/awards/*"]
       },
       {
+        # Replacing or removing a player's photo removes the old object
+        # (add-player-photos design D7). Scoped to players/ only, for the
+        # same reason as above.
+        Sid      = "DeletePlayerPhotos"
+        Effect   = "Allow"
+        Action   = ["s3:DeleteObject"]
+        Resource = ["${aws_s3_bucket.app.arn}/players/*"]
+      },
+      {
         # lib/publish/cdn.ts calls CreateInvalidationCommand using these
         # same credentials (docs/02-architecture.md's CDN_INVALIDATION
         # config) — scoped to this one distribution, nothing account-wide.

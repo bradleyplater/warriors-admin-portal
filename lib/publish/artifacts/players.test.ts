@@ -89,6 +89,18 @@ describe("generatePlayersArtifact", () => {
     expect(artifact[0].nickname).toBe("Robbo");
   });
 
+  it("publishes the photo key when set and omits it otherwise", () => {
+    const key = "players/PLR1/photo-1761500000000.webp";
+    const [withPhoto, withoutPhoto] = generatePlayersArtifact(
+      [player({ photo: { key } }), player({ _id: "PLR2", number: 10 })],
+      [],
+      seasons,
+    );
+    expect(withPhoto.photo).toBe(key);
+    expect("photo" in withoutPhoto).toBe(false);
+    expect(PlayersArtifactSchema.safeParse([withPhoto, withoutPhoto]).success).toBe(true);
+  });
+
   it("gives a player who never appears in any game an empty stats array, not an omitted entry", () => {
     const artifact = generatePlayersArtifact([player()], [], seasons);
     expect(artifact).toHaveLength(1);

@@ -27,6 +27,8 @@
     "backup:restore": "tsx lib/backup/restore-cli.ts",
     "backup:restore:prod": "node scripts/with-env.mjs .env.production.local tsx lib/backup/restore-cli.ts",
     "awards:import": "tsx lib/awards/import-cli.ts",
+    "players:import-photos": "tsx lib/players/import-photos-cli.ts",
+    "players:import-photos:prod": "node scripts/with-env.mjs .env.production.local tsx lib/players/import-photos-cli.ts",
     "awards:import:prod": "node scripts/with-env.mjs .env.production.local tsx lib/awards/import-cli.ts",
     "test:unit": "vitest run --config vitest.config.ts",
     "test:integration": "vitest run --config vitest.integration.config.ts",
