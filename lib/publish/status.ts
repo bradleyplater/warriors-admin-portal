@@ -1,6 +1,7 @@
 import {
   getAwardEveningsLatestUpdatedAt,
   getGamesLatestUpdatedAt,
+  getHomeCarouselLatestUpdatedAt,
   getOpponentsLatestUpdatedAt,
   getLatestSuccessfulPublish,
   getPlayersLatestUpdatedAt,
@@ -45,6 +46,7 @@ export async function getPublishStatus(): Promise<PublishStatus> {
     opponentsUpdatedAt,
     upcomingGamesUpdatedAt,
     awardEveningsUpdatedAt,
+    homeCarouselUpdatedAt,
     lastPublish,
   ] = await Promise.all([
     getPlayersLatestUpdatedAt(),
@@ -54,6 +56,7 @@ export async function getPublishStatus(): Promise<PublishStatus> {
     getOpponentsLatestUpdatedAt(),
     getUpcomingGamesLatestUpdatedAt(),
     getAwardEveningsLatestUpdatedAt(),
+    getHomeCarouselLatestUpdatedAt(),
     getLatestSuccessfulPublish(),
   ]);
 
@@ -65,6 +68,7 @@ export async function getPublishStatus(): Promise<PublishStatus> {
     opponentsUpdatedAt,
     upcomingGamesUpdatedAt,
     awardEveningsUpdatedAt,
+    homeCarouselUpdatedAt,
   ]
     .filter((date): date is Date => date !== null)
     .reduce<Date | null>(

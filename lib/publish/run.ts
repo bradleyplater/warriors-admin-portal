@@ -7,6 +7,7 @@ import {
   listOpponents,
   listUpcomingGames,
   listAwardEvenings,
+  listHomeSlides,
   createPublish,
   getLatestSuccessfulPublish,
 } from "../repositories";
@@ -42,7 +43,7 @@ export async function runPublish(): Promise<Publishes> {
   const results: PublishArtifactResult[] = [];
 
   try {
-    const [players, games, seasons, opponents, upcomingGames, awardEvenings] =
+    const [players, games, seasons, opponents, upcomingGames, awardEvenings, homeSlides] =
       await Promise.all([
         listPlayers(),
         listGames(),
@@ -50,6 +51,7 @@ export async function runPublish(): Promise<Publishes> {
         listOpponents(),
         listUpcomingGames(),
         listAwardEvenings(),
+        listHomeSlides(),
       ]);
 
     const generated = generateAllArtifacts(
@@ -59,6 +61,7 @@ export async function runPublish(): Promise<Publishes> {
       opponents,
       upcomingGames,
       awardEvenings,
+      homeSlides,
     );
     const lastPublish = await getLatestSuccessfulPublish();
     const baseline = new Map(

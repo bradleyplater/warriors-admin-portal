@@ -19,4 +19,6 @@ export const COLLECTION_NAMES = {
   upcomingGame: "UpcomingGame",
   // New with add-awards, same convention.
   awardEvening: "AwardEvening",
+  // New with manage-home-carousel, same convention. Holds one document.
+  homeCarousel: "HomeCarousel",
 } as const;

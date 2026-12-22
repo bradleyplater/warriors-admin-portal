@@ -67,6 +67,15 @@ resource "aws_iam_user_policy" "app_bucket_access" {
         Resource = ["${aws_s3_bucket.app.arn}/players/*"]
       },
       {
+        # Deleting a home page carousel slide removes its photo
+        # (manage-home-carousel design D9). Scoped to home/ only, for the
+        # same reason as above.
+        Sid      = "DeleteHomeSlides"
+        Effect   = "Allow"
+        Action   = ["s3:DeleteObject"]
+        Resource = ["${aws_s3_bucket.app.arn}/home/*"]
+      },
+      {
         # lib/publish/cdn.ts calls CreateInvalidationCommand using these
         # same credentials (docs/02-architecture.md's CDN_INVALIDATION
         # config) — scoped to this one distribution, nothing account-wide.

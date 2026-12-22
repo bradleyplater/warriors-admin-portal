@@ -199,3 +199,10 @@ export const AwardsArtifactSchema = z.object({
     }),
   ),
 });
+
+// home-slides.json is new with manage-home-carousel, so like seasons.json it
+// has no golden fixture. Each key is an S3 key the website resolves against
+// the CDN; the caption is also the photo's alt text.
+export const HomeSlidesArtifactSchema = z.array(
+  z.object({ key: z.string(), caption: z.string() }),
+);
