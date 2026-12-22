@@ -7,9 +7,10 @@ export function optionalString(value: FormDataEntryValue | null): string | undef
   return trimmed === "" ? undefined : trimmed;
 }
 
+// The photo file and "Remove photo" checkbox are read by the server actions
+// and handled by lib/players/service.ts, not by this schema parse.
 export function parsePlayerFormData(formData: FormData, teamId: string) {
   const nickname = optionalString(formData.get("nickname"));
-  const imagePath = optionalString(formData.get("imagePath"));
   const numberRaw = optionalString(formData.get("number"));
 
   return PlayerCreateInputSchema.safeParse({
@@ -26,7 +27,6 @@ export function parsePlayerFormData(formData: FormData, teamId: string) {
     // valid for an inactive player — the schema's requireNumberWhenActive
     // refine is what rejects it for an active one.
     ...(nickname !== undefined ? { nickname } : {}),
-    ...(imagePath !== undefined ? { imagePath } : {}),
     ...(numberRaw !== undefined ? { number: Number(numberRaw) } : {}),
     teamId,
   });

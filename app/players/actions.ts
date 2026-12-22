@@ -2,12 +2,12 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { getTheTeam } from "@/lib/repositories";
 import {
-  createPlayer,
-  getTheTeam,
-  updatePlayer,
-  DuplicateShirtNumberError,
-} from "@/lib/repositories";
+  createPlayerWithPhoto,
+  photoFromFormData,
+  updatePlayerWithPhoto,
+} from "@/lib/players/service";
 import type { PlayerFormState } from "./form-state";
 import { parsePlayerFormData } from "./form-parsing";
 
@@ -22,23 +22,12 @@ export async function createPlayerAction(
     };
   }
 
-  const parsed = parsePlayerFormData(formData, team._id);
-
-  if (!parsed.success) {
-    return {
-      errors: parsed.error.flatten().fieldErrors,
-    };
-  }
-
-  try {
-    await createPlayer(parsed.data);
-  } catch (error) {
-    if (error instanceof DuplicateShirtNumberError) {
-      return {
-        errors: { number: [error.message] },
-      };
-    }
-    throw error;
+  const result = await createPlayerWithPhoto(
+    parsePlayerFormData(formData, team._id),
+    photoFromFormData(formData.get("photo")),
+  );
+  if (!result.ok) {
+    return { errors: result.errors };
   }
 
   revalidatePath("/players");
@@ -57,23 +46,14 @@ export async function updatePlayerAction(
     };
   }
 
-  const parsed = parsePlayerFormData(formData, team._id);
-
-  if (!parsed.success) {
-    return {
-      errors: parsed.error.flatten().fieldErrors,
-    };
-  }
-
-  try {
-    await updatePlayer(id, parsed.data);
-  } catch (error) {
-    if (error instanceof DuplicateShirtNumberError) {
-      return {
-        errors: { number: [error.message] },
-      };
-    }
-    throw error;
+  const result = await updatePlayerWithPhoto(
+    id,
+    parsePlayerFormData(formData, team._id),
+    photoFromFormData(formData.get("photo")),
+    formData.get("removePhoto") !== null,
+  );
+  if (!result.ok) {
+    return { errors: result.errors };
   }
 
   revalidatePath("/players");

@@ -55,24 +55,32 @@ describe("parsePlayerFormData", () => {
     expect(ticked.success && ticked.data.excludeFromStatAwards).toBe(true);
   });
 
-  it("omits nickname and imagePath entirely when not submitted, rather than setting them to undefined", () => {
+  it("omits nickname entirely when not submitted, rather than setting them to undefined", () => {
     const result = parsePlayerFormData(baseFormData(), "TM551420");
     expect(result.success).toBe(true);
     if (result.success) {
       expect(Object.hasOwn(result.data, "nickname")).toBe(false);
-      expect(Object.hasOwn(result.data, "imagePath")).toBe(false);
     }
   });
 
-  it("includes a trimmed nickname and imagePath when submitted", () => {
+  it("includes a trimmed nickname when submitted", () => {
     const formData = baseFormData();
     formData.set("nickname", "  Sparky  ");
-    formData.set("imagePath", "plr100010.jpg");
     const result = parsePlayerFormData(formData, "TM551420");
     expect(result.success).toBe(true);
     if (result.success) {
       expect(result.data.nickname).toBe("Sparky");
-      expect(result.data.imagePath).toBe("plr100010.jpg");
+    }
+  });
+
+  it("never takes a photo from the form fields", () => {
+    const formData = baseFormData();
+    formData.set("photo", new File(["x"], "p.jpg", { type: "image/jpeg" }));
+    formData.set("removePhoto", "on");
+    const result = parsePlayerFormData(formData, "TM551420");
+    expect(result.success).toBe(true);
+    if (result.success) {
+      expect(Object.hasOwn(result.data, "photo")).toBe(false);
     }
   });
 
