@@ -163,7 +163,7 @@ The scheduled fixture list, published as `upcoming-games.json`. Games dated befo
 }
 ```
 
-The website home page's photo carousel, managed at `/home-slides` and published as `home-slides.json`. All the slides share one document so that deleting one bumps `updatedAt` and shows as an unpublished change. The first added slide creates the document; until then the carousel is empty. Photos are processed like game photos. When no slide is visible, the website shows its bundled squad photo.
+The website home page's photo carousel, managed at `/home-slides` and published as `home-slides.json`. All the slides share one document so that deleting one bumps `updatedAt` and shows as an unpublished change. The first added slide creates the document; until then the carousel is empty. Photos are processed like game photos. When no slide is visible, the website shows its bundled squad photo. Live since 2026-12-23: the admin added 6 slides by hand in place of the website's 8 built-in ones (backup `backups/2026-12-23T10-42-38-548Z`).
 
 ### History — new (add-history-timeline)
 
