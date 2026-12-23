@@ -149,6 +149,22 @@ The logo file lives in `S3_BUCKET` and is served by the CDN. The key's extension
 
 The scheduled fixture list, published as `upcoming-games.json`. Games dated before today stay in the collection (listed under Past on `/upcoming-games`) but are left out of the published file. Not linked to `Game`: the result is still entered as a new game once it's played.
 
+### HomeCarousel — new (manage-home-carousel)
+
+```ts
+{
+  _id: "HOME",             // exactly one document
+  slides: [{               // at most 12, hidden ones included; array order = display order
+    key: string,           // S3 key "home/slides/<epochMillis>-<hex>.webp"
+    caption: string,       // 1–120 chars; also the photo's alt text on the website
+    visible: boolean       // hidden slides stay here but aren't published
+  }],
+  createdAt: Date, updatedAt: Date
+}
+```
+
+The website home page's photo carousel, managed at `/home-slides` and published as `home-slides.json`. All the slides share one document so that deleting one bumps `updatedAt` and shows as an unpublished change. The first added slide creates the document; until then the carousel is empty. Photos are processed like game photos. When no slide is visible, the website shows its bundled squad photo.
+
 ### Publishes — new
 
 ```ts
@@ -228,6 +244,7 @@ Used by the old export system. Untouched during migration; deleted on 2026-09-26
 - **Opponent:** name non-empty (trimmed) and unique ignoring case; logo optional, SVG/PNG/JPEG/WebP up to 5 MB. A game's or upcoming game's `opponentId` must reference an existing opponent, and an opponent any game or upcoming game references cannot be deleted.
 - **UpcomingGame:** a real calendar date and a valid 24-hour time; a venue for away games and none for home games; NIHC can't be scheduled.
 - **Game photos:** at most 6 per game; each key a unique `.webp` under that game's own `games/<_id>/photos/` prefix; alt text and caption trimmed, at most 250 characters. Uploads must decode as JPEG, PNG or WebP, up to 25 MB and 50 megapixels; what's stored is the processed version (upright, sRGB, fitted inside 2400×1350 without cropping or enlarging, WebP q90, all metadata including GPS stripped).
+- **Home slides:** at most 12; each key a unique `.webp` under `home/slides/`; caption required, trimmed, at most 120 characters. Uploads are checked and processed like game photos.
 - **Season:** id `SSN` + 4 digits; name `##/##`; both consistent with each other; `active`, when present, is a boolean.
 
 ## Derived stats (the stats engine)

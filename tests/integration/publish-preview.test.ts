@@ -9,6 +9,7 @@ import {
   listOpponents,
   listUpcomingGames,
   listAwardEvenings,
+  listHomeSlides,
 } from "../../lib/repositories";
 import { generateAllArtifacts, writeArtifacts } from "../../lib/publish/generate";
 import {
@@ -19,6 +20,7 @@ import {
   UpcomingGamesArtifactSchema,
   SeasonsArtifactSchema,
   AwardsArtifactSchema,
+  HomeSlidesArtifactSchema,
 } from "../../lib/publish/schemas";
 
 // Exercises the same generation + write path as `npm run publish:preview`
@@ -29,7 +31,7 @@ describe("publish preview generation", () => {
   let paths: string[];
 
   beforeAll(async () => {
-    const [players, games, seasons, opponents, upcomingGames, awardEvenings] =
+    const [players, games, seasons, opponents, upcomingGames, awardEvenings, homeSlides] =
       await Promise.all([
         listPlayers(),
         listGames(),
@@ -37,6 +39,7 @@ describe("publish preview generation", () => {
         listOpponents(),
         listUpcomingGames(),
         listAwardEvenings(),
+        listHomeSlides(),
       ]);
     if (players.length === 0 || games.length === 0 || seasons.length === 0) {
       throw new Error(
@@ -52,6 +55,7 @@ describe("publish preview generation", () => {
       opponents,
       upcomingGames,
       awardEvenings,
+      homeSlides,
     );
     paths = await writeArtifacts(artifacts, outputDir);
   });
@@ -62,8 +66,8 @@ describe("publish preview generation", () => {
     }
   });
 
-  it("writes all seven artifacts to disk", () => {
-    expect(paths).toHaveLength(7);
+  it("writes all eight artifacts to disk", () => {
+    expect(paths).toHaveLength(8);
   });
 
   it("players.json on disk validates against PlayersArtifactSchema", async () => {
@@ -105,5 +109,12 @@ describe("publish preview generation", () => {
       await readFile(join(outputDir, "awards.json"), "utf-8"),
     );
     expect(() => AwardsArtifactSchema.parse(contents)).not.toThrow();
+  });
+
+  it("home-slides.json on disk validates against HomeSlidesArtifactSchema", async () => {
+    const contents = JSON.parse(
+      await readFile(join(outputDir, "home-slides.json"), "utf-8"),
+    );
+    expect(() => HomeSlidesArtifactSchema.parse(contents)).not.toThrow();
   });
 });

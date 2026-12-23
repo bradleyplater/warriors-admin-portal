@@ -27,6 +27,11 @@ part of the JSON contract the website actually depends on, so it's
 deliberately excluded here. If a future change makes the website read it,
 capture it then.
 
+`home-slides.json` (the home page carousel, `[{ key, caption }]`) is new with
+manage-home-carousel. The website never had a JSON file for it, so there is
+nothing to capture; `HomeSlidesArtifactSchema` in `lib/publish/schemas.ts`
+describes it.
+
 ## Updating
 
 These fixtures are a point-in-time capture, not a live sync. Only refresh them

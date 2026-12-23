@@ -43,6 +43,7 @@ describe("runPublish", () => {
         { path: "upcoming-games.json", checksum: "bogus", changed: true },
         { path: "seasons.json", checksum: "bogus", changed: true },
         { path: "awards.json", checksum: "bogus", changed: true },
+        { path: "home-slides.json", checksum: "bogus", changed: true },
       ],
       status: "success",
     });
@@ -84,7 +85,7 @@ describe("runPublish", () => {
     createdIds.push(second._id);
 
     expect(second.status).toBe("success");
-    expect(second.artifacts).toHaveLength(7);
+    expect(second.artifacts).toHaveLength(8);
     for (const artifact of second.artifacts) {
       expect(artifact.changed).toBe(false);
     }
