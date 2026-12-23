@@ -206,3 +206,73 @@ export const AwardsArtifactSchema = z.object({
 export const HomeSlidesArtifactSchema = z.array(
   z.object({ key: z.string(), caption: z.string() }),
 );
+
+const HistoryPersonArtifactSchema = z.object({
+  playerId: z.string(),
+  name: z.string(),
+});
+
+// history.json is new with add-history-timeline, so it has no golden fixture
+// either. It's complete on its own: the website's History page loads no
+// other file. Blank fields are omitted.
+export const HistoryArtifactSchema = z.object({
+  intro: z.object({
+    heading: z.string().optional(),
+    text: z.string().optional(),
+    photo: z.object({ key: z.string(), alt: z.string() }).optional(),
+  }),
+  // Newest first; hidden seasons are left out.
+  seasons: z.array(
+    z.object({
+      season: z.string(),
+      headline: z.string().optional(),
+      // The active season, whose record is "so far".
+      inProgress: z.boolean(),
+      // The same figures as team.json; absent before the first game.
+      record: z
+        .object({
+          games: z.number().int(),
+          wins: z.number().int(),
+          draws: z.number().int(),
+          losses: z.number().int(),
+        })
+        .optional(),
+      captain: HistoryPersonArtifactSchema.optional(),
+      alternates: z.array(HistoryPersonArtifactSchema),
+      staff: z.array(z.object({ role: z.string(), name: z.string() })),
+      // Empty until the season's awards are announced.
+      mvps: z.array(
+        HistoryPersonArtifactSchema.extend({
+          competition: z.string().optional(),
+        }),
+      ),
+      photo: z
+        .object({
+          key: z.string(),
+          alt: z.string(),
+          caption: z.string().optional(),
+        })
+        .optional(),
+      // Newest first.
+      events: z.array(
+        z.object({
+          date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+          // Shown instead of the date.
+          dateLabel: z.string().optional(),
+          title: z.string(),
+          text: z.string().optional(),
+          featured: z.boolean(),
+          game: z
+            .object({
+              id: z.string(),
+              opponent: z.string(),
+              location: z.enum(["HOME", "AWAY"]),
+              warriorsScore: z.number().int(),
+              opponentScore: z.number().int(),
+            })
+            .optional(),
+        }),
+      ),
+    }),
+  ),
+});

@@ -32,6 +32,9 @@ manage-home-carousel. The website never had a JSON file for it, so there is
 nothing to capture; `HomeSlidesArtifactSchema` in `lib/publish/schemas.ts`
 describes it.
 
+`history.json` (the History page: `{ intro, seasons }`) is new with
+add-history-timeline, for the same reason; see `HistoryArtifactSchema`.
+
 ## Updating
 
 These fixtures are a point-in-time capture, not a live sync. Only refresh them

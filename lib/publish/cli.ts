@@ -6,6 +6,7 @@ import {
   listUpcomingGames,
   listAwardEvenings,
   listHomeSlides,
+  getHistory,
 } from "../repositories";
 import { generateAllArtifacts, writeArtifacts } from "./generate";
 
@@ -20,16 +21,25 @@ async function main(): Promise<void> {
     throw new Error("MONGODB_URI is not set");
   }
 
-  const [players, games, seasons, opponents, upcomingGames, awardEvenings, homeSlides] =
-    await Promise.all([
-      listPlayers(),
-      listGames(),
-      listSeasons(),
-      listOpponents(),
-      listUpcomingGames(),
-      listAwardEvenings(),
-      listHomeSlides(),
-    ]);
+  const [
+    players,
+    games,
+    seasons,
+    opponents,
+    upcomingGames,
+    awardEvenings,
+    homeSlides,
+    history,
+  ] = await Promise.all([
+    listPlayers(),
+    listGames(),
+    listSeasons(),
+    listOpponents(),
+    listUpcomingGames(),
+    listAwardEvenings(),
+    listHomeSlides(),
+    getHistory(),
+  ]);
 
   const artifacts = generateAllArtifacts(
     players,
@@ -39,6 +49,7 @@ async function main(): Promise<void> {
     upcomingGames,
     awardEvenings,
     homeSlides,
+    history,
   );
   const paths = await writeArtifacts(artifacts, OUTPUT_DIR);
 

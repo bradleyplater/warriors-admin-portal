@@ -80,6 +80,32 @@ export function TextField({
   );
 }
 
+export function TextAreaField({
+  id,
+  label,
+  errors,
+  hint,
+  className,
+  ...textareaProps
+}: FieldProps & Omit<ComponentProps<"textarea">, "id" | "className">) {
+  const invalid = errors !== undefined && errors.length > 0;
+  return (
+    <div className={["wr-field", className].filter(Boolean).join(" ")}>
+      <label htmlFor={id} className="wr-field__label">
+        {label}
+      </label>
+      <textarea
+        id={id}
+        className="wr-input"
+        aria-invalid={invalid || undefined}
+        aria-describedby={describedBy(id, errors, hint)}
+        {...textareaProps}
+      />
+      <FieldFooter id={id} errors={errors} hint={hint} />
+    </div>
+  );
+}
+
 export function SelectField({
   id,
   label,

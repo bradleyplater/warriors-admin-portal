@@ -8,3 +8,4 @@ export * from "./game";
 export * from "./publish";
 export * from "./award";
 export * from "./home-carousel";
+export * from "./history";

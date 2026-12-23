@@ -4,6 +4,7 @@ import type {
   AwardEvening,
   Player,
   Game,
+  HistoryTimeline,
   HomeSlide,
   Opponent,
   Season,
@@ -19,6 +20,7 @@ import {
   generateSeasonsArtifact,
   generateAwardsArtifact,
   generateHomeSlidesArtifact,
+  generateHistoryArtifact,
 } from "./artifacts";
 
 export interface GeneratedArtifacts {
@@ -30,6 +32,7 @@ export interface GeneratedArtifacts {
   "seasons.json": unknown;
   "awards.json": unknown;
   "home-slides.json": unknown;
+  "history.json": unknown;
 }
 
 // Shared by lib/publish/cli.ts (the real `npm run publish:preview` path) and
@@ -42,6 +45,7 @@ export function generateAllArtifacts(
   upcomingGames: UpcomingGame[],
   awardEvenings: AwardEvening[],
   homeSlides: HomeSlide[],
+  history: HistoryTimeline,
   // Decides which upcoming games are still upcoming — a parameter so tests
   // are deterministic; real callers take the default.
   today: string = todayInLondon(),
@@ -60,6 +64,13 @@ export function generateAllArtifacts(
       games,
     ),
     "home-slides.json": generateHomeSlidesArtifact(homeSlides),
+    "history.json": generateHistoryArtifact(history, {
+      seasons,
+      games,
+      opponents,
+      players,
+      awardEvenings,
+    }),
   };
 }
 

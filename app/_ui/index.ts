@@ -9,6 +9,7 @@ export {
   Fieldset,
   FormActions,
   SelectField,
+  TextAreaField,
   TextField,
 } from "./fields";
 export {
