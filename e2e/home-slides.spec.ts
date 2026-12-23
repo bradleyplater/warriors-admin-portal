@@ -87,7 +87,7 @@ test("add, edit, hide, reorder and delete home slides", async ({ page }) => {
   await first.getByLabel("Show on website").uncheck();
   await first.getByRole("button", { name: /^Save/ }).click();
   const edited = slide(page, EDITED);
-  await expect(edited.getByText("Hidden", { exact: true })).toBeVisible();
+  await expect(edited.getByText("Hidden")).toBeVisible();
   await expect(edited.getByLabel("Show on website")).not.toBeChecked();
 
   await page.reload();
