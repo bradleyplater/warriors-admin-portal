@@ -21,4 +21,6 @@ export const COLLECTION_NAMES = {
   awardEvening: "AwardEvening",
   // New with manage-home-carousel, same convention. Holds one document.
   homeCarousel: "HomeCarousel",
+  // New with add-history-timeline, same convention. Holds one document.
+  history: "History",
 } as const;

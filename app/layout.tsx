@@ -28,7 +28,7 @@ const chivoMono = Chivo_Mono({
 
 export const metadata: Metadata = {
   title: "Warriors Admin Portal",
-  description: "Admin portal for managing Warriors players, games, upcoming games, opponents, awards, home page slides and seasons",
+  description: "Admin portal for managing Warriors players, games, upcoming games, opponents, awards, home page slides, club history and seasons",
 };
 
 const navItems = [
@@ -38,6 +38,7 @@ const navItems = [
   { href: "/opponents", label: "Opponents" },
   { href: "/awards", label: "Awards" },
   { href: "/home-slides", label: "Home Slides" },
+  { href: "/history", label: "History" },
   { href: "/seasons", label: "Seasons" },
 ];
 

@@ -10,6 +10,7 @@ import {
   listUpcomingGames,
   listAwardEvenings,
   listHomeSlides,
+  getHistory,
 } from "../../lib/repositories";
 import { generateAllArtifacts, writeArtifacts } from "../../lib/publish/generate";
 import {
@@ -21,6 +22,7 @@ import {
   SeasonsArtifactSchema,
   AwardsArtifactSchema,
   HomeSlidesArtifactSchema,
+  HistoryArtifactSchema,
 } from "../../lib/publish/schemas";
 
 // Exercises the same generation + write path as `npm run publish:preview`
@@ -31,16 +33,25 @@ describe("publish preview generation", () => {
   let paths: string[];
 
   beforeAll(async () => {
-    const [players, games, seasons, opponents, upcomingGames, awardEvenings, homeSlides] =
-      await Promise.all([
-        listPlayers(),
-        listGames(),
-        listSeasons(),
-        listOpponents(),
-        listUpcomingGames(),
-        listAwardEvenings(),
-        listHomeSlides(),
-      ]);
+    const [
+      players,
+      games,
+      seasons,
+      opponents,
+      upcomingGames,
+      awardEvenings,
+      homeSlides,
+      history,
+    ] = await Promise.all([
+      listPlayers(),
+      listGames(),
+      listSeasons(),
+      listOpponents(),
+      listUpcomingGames(),
+      listAwardEvenings(),
+      listHomeSlides(),
+      getHistory(),
+    ]);
     if (players.length === 0 || games.length === 0 || seasons.length === 0) {
       throw new Error(
         "Seeded data not found — run `npm run db:seed` before the integration suite.",
@@ -56,6 +67,7 @@ describe("publish preview generation", () => {
       upcomingGames,
       awardEvenings,
       homeSlides,
+      history,
     );
     paths = await writeArtifacts(artifacts, outputDir);
   });
@@ -66,8 +78,8 @@ describe("publish preview generation", () => {
     }
   });
 
-  it("writes all eight artifacts to disk", () => {
-    expect(paths).toHaveLength(8);
+  it("writes all nine artifacts to disk", () => {
+    expect(paths).toHaveLength(9);
   });
 
   it("players.json on disk validates against PlayersArtifactSchema", async () => {
@@ -116,5 +128,12 @@ describe("publish preview generation", () => {
       await readFile(join(outputDir, "home-slides.json"), "utf-8"),
     );
     expect(() => HomeSlidesArtifactSchema.parse(contents)).not.toThrow();
+  });
+
+  it("history.json on disk validates against HistoryArtifactSchema", async () => {
+    const contents = JSON.parse(
+      await readFile(join(outputDir, "history.json"), "utf-8"),
+    );
+    expect(() => HistoryArtifactSchema.parse(contents)).not.toThrow();
   });
 });

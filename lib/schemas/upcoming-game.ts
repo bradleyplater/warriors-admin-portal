@@ -25,7 +25,8 @@ function isRealCalendarDate(value: string): boolean {
   );
 }
 
-const DateStringSchema = z
+// Also used by the history timeline's typed event dates.
+export const RealDateStringSchema = z
   .string({ error: "Date is required" })
   .regex(/^\d{4}-\d{2}-\d{2}$/, "Date is required")
   .refine(isRealCalendarDate, "Enter a real date");
@@ -39,7 +40,7 @@ const UpcomingGameShape = z.object({
   opponentId: z
     .string({ error: "Select an opponent" })
     .regex(OPPONENT_ID_PATTERN, "Select an opponent"),
-  date: DateStringSchema,
+  date: RealDateStringSchema,
   time: TimeStringSchema,
   location: z.enum(["HOME", "AWAY"], { error: "Select home or away" }),
   // Only away games carry a venue — the home rink is a single constant

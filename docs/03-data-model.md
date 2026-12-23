@@ -165,6 +165,40 @@ The scheduled fixture list, published as `upcoming-games.json`. Games dated befo
 
 The website home page's photo carousel, managed at `/home-slides` and published as `home-slides.json`. All the slides share one document so that deleting one bumps `updatedAt` and shows as an unpublished change. The first added slide creates the document; until then the carousel is empty. Photos are processed like game photos. When no slide is visible, the website shows its bundled squad photo.
 
+### History — new (add-history-timeline)
+
+```ts
+{
+  _id: "HISTORY",          // exactly one document
+  intro: {
+    heading?: string,      // ≤ 80 chars
+    text?: string,         // ≤ 400
+    photo?: { key: string, alt: string }              // key "history/intro/<epochMillis>-<hex>.webp"
+  },
+  seasons: [{
+    seasonId: string,      // → Seasons, once each
+    visible: boolean,      // starts false; hidden seasons aren't published
+    headline?: string,     // ≤ 60
+    captainId?: string,    // → Player
+    alternateIds: string[],                           // → Player, at most 3
+    coach?: string, assistantCoach?: string, manager?: string,  // free text, ≤ 80
+    photo?: { key: string, alt: string, caption?: string },     // key "history/<seasonId>/…"
+    events: [{             // at most 20; stored in the order added, shown newest first
+      _id: string,         // "HEV######"
+      title: string,       // ≤ 80
+      text?: string,       // ≤ 300
+      gameId?: string,     // → Game; exactly one of gameId and date
+      date?: string,       // "YYYY-MM-DD"
+      dateLabel?: string,  // ≤ 12, typed dates only: shown instead of the date
+      featured: boolean    // larger title
+    }]
+  }],
+  createdAt: Date, updatedAt: Date
+}
+```
+
+The website's History page, managed at `/history` and published as `history.json`. One document, so that deleting an event bumps `updatedAt` and shows as an unpublished change. A game event stores only the game's id: its date, opponent and score are read from the game, so correcting a game corrects the timeline at the next publish. Season records and MVPs are worked out the same way and never stored here. A visible season that refers to a missing game or player stops the publish with a message naming it.
+
 ### Publishes — new
 
 ```ts
@@ -245,6 +279,7 @@ Used by the old export system. Untouched during migration; deleted on 2026-09-26
 - **UpcomingGame:** a real calendar date and a valid 24-hour time; a venue for away games and none for home games; NIHC can't be scheduled.
 - **Game photos:** at most 6 per game; each key a unique `.webp` under that game's own `games/<_id>/photos/` prefix; alt text and caption trimmed, at most 250 characters. Uploads must decode as JPEG, PNG or WebP, up to 25 MB and 50 megapixels; what's stored is the processed version (upright, sRGB, fitted inside 2400×1350 without cropping or enlarging, WebP q90, all metadata including GPS stripped).
 - **Home slides:** at most 12; each key a unique `.webp` under `home/slides/`; caption required, trimmed, at most 120 characters. Uploads are checked and processed like game photos.
+- **History:** at most 20 events and 3 alternates per season; the captain can't also be an alternate; an event has either a game or a typed date; photos need alt text and a `.webp` key under their own `history/` prefix. Uploads are checked and processed like game photos.
 - **Season:** id `SSN` + 4 digits; name `##/##`; both consistent with each other; `active`, when present, is a boolean.
 
 ## Derived stats (the stats engine)

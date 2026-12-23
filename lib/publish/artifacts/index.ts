@@ -6,3 +6,4 @@ export * from "./upcoming-games";
 export * from "./seasons";
 export * from "./awards";
 export * from "./home-slides";
+export * from "./history";

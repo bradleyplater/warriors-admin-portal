@@ -8,10 +8,15 @@ const LONDON_DATE = new Intl.DateTimeFormat("en-CA", {
   day: "2-digit",
 });
 
-// Today's date in the UK as "YYYY-MM-DD" (en-CA formats dates that way). A
-// game dated today counts as upcoming for the whole of match day.
+// An instant's UK calendar date as "YYYY-MM-DD" (en-CA formats dates that way).
+export function londonDate(date: Date): string {
+  return LONDON_DATE.format(date);
+}
+
+// Today's date in the UK. A game dated today counts as upcoming for the
+// whole of match day.
 export function todayInLondon(now: Date = new Date()): string {
-  return LONDON_DATE.format(now);
+  return londonDate(now);
 }
 
 // "20:30" → "8:30 PM", the legacy upcoming-games.json time format.

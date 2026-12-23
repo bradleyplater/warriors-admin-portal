@@ -76,6 +76,15 @@ resource "aws_iam_user_policy" "app_bucket_access" {
         Resource = ["${aws_s3_bucket.app.arn}/home/*"]
       },
       {
+        # Replacing or deleting a photo on the history timeline removes the
+        # old object (add-history-timeline design D8). Scoped to history/
+        # only, for the same reason as above.
+        Sid      = "DeleteHistoryPhotos"
+        Effect   = "Allow"
+        Action   = ["s3:DeleteObject"]
+        Resource = ["${aws_s3_bucket.app.arn}/history/*"]
+      },
+      {
         # lib/publish/cdn.ts calls CreateInvalidationCommand using these
         # same credentials (docs/02-architecture.md's CDN_INVALIDATION
         # config) — scoped to this one distribution, nothing account-wide.
